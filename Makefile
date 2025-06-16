@@ -2,13 +2,14 @@
 
 #BUILD_ID_NONE := -Wl,--build-id=none 
 BUILD_ID_NONE := 
+INCLUDE := /usr/i686-linux-gnu/include
 
 SHELL	:= /bin/bash
 
 all:	jonesforth
 
-jonesforth: jonesforth.S
-	gcc -m32 -nostdlib -static $(BUILD_ID_NONE) -o $@ $<
+jonesforth: jonesforth.S $(INCLUDE)
+	gcc -m32 -nostdlib -static $(BUILD_ID_NONE) $(INCLUDE:%=-I %) -o $@ $<
 
 run:
 	cat jonesforth.f $(PROG) - | ./jonesforth
