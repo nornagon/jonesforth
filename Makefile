@@ -2,14 +2,18 @@
 
 #BUILD_ID_NONE := -Wl,--build-id=none 
 BUILD_ID_NONE := 
-INCLUDE := /usr/i686-linux-gnu/include
 
 SHELL	:= /bin/bash
 
-all:	jonesforth
+all:	multilib jonesforth
 
-jonesforth: jonesforth.S $(INCLUDE)
-	gcc -m32 -nostdlib -static $(BUILD_ID_NONE) $(INCLUDE:%=-I %) -o $@ $<
+multilib:
+	@echo "Installing build dependencies..."
+	sudo apt-get update
+	sudo apt-get install -y gcc-multilib
+
+jonesforth: jonesforth.S
+	gcc -m32 -nostdlib -static $(BUILD_ID_NONE) -o $@ $<
 
 run:
 	cat jonesforth.f $(PROG) - | ./jonesforth
